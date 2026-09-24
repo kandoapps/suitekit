@@ -66,6 +66,8 @@ public struct SuiteSchema: Codable, Equatable, Sendable {
             case hotkey
             /// Цвет строкой «#RRGGBB»: `options` - готовые образцы, плюс свой цвет из палитры.
             case color
+            /// Строка, которую вводят руками (город для погоды). `unit` - подсказка в пустом поле.
+            case text
         }
 
         public struct Option: Codable, Equatable, Sendable {
@@ -135,6 +137,12 @@ public struct SuiteSchema: Codable, Equatable, Sendable {
             return field
         }
 
+        public static func text(_ key: String, _ title: String, help: String? = nil, placeholder: String? = nil) -> Field {
+            var field = Field(key: key, kind: .text, title: title, help: help)
+            field.unit = placeholder
+            return field
+        }
+
         public static func hotkey(_ key: String, modifiers: String, _ title: String, help: String? = nil) -> Field {
             var field = Field(key: key, kind: .hotkey, title: title, help: help)
             field.modifiersKey = modifiers
@@ -159,12 +167,14 @@ public struct SuiteSchema: Codable, Equatable, Sendable {
     public static let fileName = "schema"
 
     /// Записывает схему в папку приложения вместе со значениями по умолчанию.
-    public func publish<Defaults: Encodable>(defaults: Defaults) {
+    /// `extra` - значения по умолчанию для вложенных ключей через точку («moduleOptions.weather.hours»).
+    public func publish<Defaults: Encodable>(defaults: Defaults, extra: [String: SuiteValue] = [:]) {
         var copy = self
         if let data = try? JSONEncoder().encode(defaults),
            let values = try? JSONDecoder().decode([String: SuiteValue].self, from: data) {
             copy.defaults = values
         }
+        copy.defaults.merge(extra) { _, new in new }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         guard let data = try? encoder.encode(copy) else { return }

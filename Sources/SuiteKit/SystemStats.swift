@@ -34,7 +34,8 @@ public final class SystemStats {
         poller = Task { [weak self] in
             while !Task.isCancelled {
                 self?.sample()
-                try? await Task.sleep(for: .seconds(2))
+                // Пока экран спит, не опрашиваем; в энергосбережении - реже.
+                await Energy.nap(2)
             }
         }
     }
