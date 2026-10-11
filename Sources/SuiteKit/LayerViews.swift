@@ -405,9 +405,10 @@ enum LayerAnimator {
     private static func make(_ motion: LayerMotion) -> CAAnimation? {
         func spin(_ period: Double) -> CABasicAnimation {
             let spin = CABasicAnimation(keyPath: "transform.rotation.z")
-            // У слоёв на macOS ось y смотрит вверх: минус - по часовой стрелке, как было.
+            // Слой живёт в перевёрнутой вьюхе (`isFlipped`, ось y вниз), поэтому плюс - по часовой стрелке.
+            // Проверено снимком экрана: с минусом стрелка за четверть оборота смотрела влево.
             spin.fromValue = 0
-            spin.toValue = -2 * Double.pi
+            spin.toValue = 2 * Double.pi
             spin.duration = period
             spin.repeatCount = .infinity
             return spin
