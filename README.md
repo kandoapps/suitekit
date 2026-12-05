@@ -1,6 +1,6 @@
 # SuiteKit
 
-Общая библиотека для набора маленьких приложений для Mac ([Island](https://github.com/romankandeevy/island) и следующих). Каждое приложение живёт отдельно, а SuiteKit даёт им общее место для настроек и способ переговариваться.
+Общая библиотека для набора маленьких приложений для Mac ([Island](https://github.com/kandoapps/island) и следующих). Каждое приложение живёт отдельно, а SuiteKit даёт им общее место для настроек и способ переговариваться.
 
 ## Что внутри
 
@@ -59,7 +59,7 @@ let token = SuiteBus.observe("island.open") { payload in
 Приложения набора подключают SuiteKit по пути, поэтому репозиторий нужно скачать рядом с приложением, в папку `SuiteKit`:
 
 ```bash
-git clone https://github.com/romankandeevy/suitekit.git SuiteKit
+git clone https://github.com/kandoapps/suitekit.git SuiteKit
 ```
 
 ```swift
